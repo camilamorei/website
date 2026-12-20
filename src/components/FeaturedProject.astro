@@ -1,0 +1,27 @@
+---
+import { useTranslations, tx, type Lang } from '../i18n';
+import { featured as f } from '../data/projects';
+import Icon from './Icon.astro';
+import TermDemo from './demos/TermDemo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<article class="pj-feature">
+  <div class="pf-visual">
+    <span class="pf-badge">Featured</span>
+    <div class="win"><div class="win-bar">{f.windowTitle.map(s => <span>{s}</span>)}</div>
+      <TermDemo lines={f.terminal} />
+    </div>
+  </div>
+  <div class="pf-body">
+    <p class="pf-eyebrow">{f.eyebrow}</p>
+    <h3><a href={f.repo} target="_blank" rel="noopener">{f.title}</a></h3>
+    <p class="pf-problem" set:html={tx(f.problem, lang)} />
+    <p class="pf-main" set:html={tx(f.main, lang)} />
+    <p class="pf-result" set:html={tx(f.result, lang)} />
+    <span class="pc-tech">{f.tech}</span>
+    <a class="pc-link" href={f.repo} target="_blank" rel="noopener"><Icon name="github" /><span class="go" set:html={t('projects.source')} /></a>
+  </div>
+</article>

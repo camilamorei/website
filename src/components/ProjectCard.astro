@@ -1,0 +1,31 @@
+---
+import { useTranslations, tx, asset, type Lang } from '../i18n';
+import type { Project } from '../data/projects';
+import Icon from './Icon.astro';
+import TermDemo from './demos/TermDemo.astro';
+import InjectionDemo from './demos/InjectionDemo.astro';
+import ModulesDemo from './demos/ModulesDemo.astro';
+import RoomsMarquee from './demos/RoomsMarquee.astro';
+
+interface Props { project: Project; lang: Lang }
+const { project: p, lang } = Astro.props;
+const t = useTranslations(lang);
+const thumb = p.thumb;
+---
+<article class="pcard" data-demo={p.demo}>
+  <div class="pc-thumb">
+    {thumb.kind === 'term' && <TermDemo lines={thumb.lines} id={p.demo === 'term' ? 'term' : undefined} />}
+    {thumb.kind === 'image' && <img src={asset(thumb.src)} width={thumb.width} height={thumb.height} alt={thumb.alt} loading="lazy">}
+    {thumb.kind === 'modules' && <ModulesDemo items={thumb.items} />}
+    {thumb.kind === 'injection' && <InjectionDemo />}
+    {thumb.kind === 'rooms' && <RoomsMarquee lang={lang} />}
+    <div class="pc-problem" aria-hidden="true"><span class="pc-plabel">The problem</span><p set:html={tx(p.problem, lang)} /></div>
+  </div>
+  <div class="pc-body">
+    <time datetime={p.date.iso}>{tx(p.date.label, lang)}</time>
+    <h3><a href={p.repo} target="_blank" rel="noopener">{p.title}</a></h3>
+    <p set:html={tx(p.summary, lang)} />
+    <span class="pc-tech">{p.tech}</span>
+  </div>
+  <div class="pc-foot"><span class="pc-div" aria-hidden="true"><i>✦</i></span><span class="pc-link"><Icon name="github" /><span class="go" set:html={t('projects.source')} /></span></div>
+</article>

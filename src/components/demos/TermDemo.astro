@@ -1,0 +1,9 @@
+---
+// A small terminal transcript. With `id`, src/scripts/demos.ts can replay it as if typed.
+import type { TermLine } from '../../data/projects';
+import { termHTML } from './term';
+
+interface Props { lines: TermLine[]; id?: string }
+const { lines, id } = Astro.props;
+---
+<pre class="term" id={id} set:html={termHTML(lines)} />

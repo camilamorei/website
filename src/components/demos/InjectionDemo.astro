@@ -1,0 +1,11 @@
+---
+// Login form replaying a SQL injection: a normal login fails (401), then ' OR 1=1-- gets in.
+---
+<div class="inj" aria-hidden="true">
+  <div class="field"><span>Email</span><div id="injEmail">' OR 1=1--</div></div>
+  <div class="field"><span>Password</span><div>••••••</div></div>
+  <div class="inj-log">
+    <div class="step" id="injS1"><span>example@example.com</span><span class="res">401</span></div>
+    <div class="step" id="injS2"><span>' OR 1=1--</span><span class="res win-res">authenticated</span></div>
+  </div>
+</div>

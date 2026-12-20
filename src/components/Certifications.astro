@@ -1,0 +1,29 @@
+---
+import { useTranslations, tx, type Lang } from '../i18n';
+import { certifications } from '../data/certifications';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="certifications" class="cg">
+  <div class="cg-head">
+    <p class="pj-eyebrow" set:html={t('certs.eyebrow')} />
+    <h2 set:html={t('certs.heading')} />
+    <p class="cg-sub" set:html={t('certs.intro')} />
+  </div>
+  <div class="xp cg-grid">
+    {certifications.map((c, i) => (
+      <article class="cg-card" data-reveal style={`--d:${i * 90}ms`}>
+        <div class="cg-top"><span class={`cg-ico cg-${c.logo}`}><BrandLogo name={c.logo} /></span><time datetime={c.date.iso}>{tx(c.date.label, lang)}</time></div>
+        <h4>{c.title}</h4><span class="org">{tx(c.org, lang)}</span>
+        <p set:html={tx(c.body, lang)} />
+        <ul class="cg-chips">{c.chips.map(chip => <li>{chip}</li>)}</ul>
+        <div class="cg-foot"><span class="cg-meta">{c.meta}</span>{c.verifyUrl
+          ? <a href={c.verifyUrl} target="_blank" rel="noopener">{t('certs.verify')}</a>
+          : <span class="cg-ok">✓ completed</span>}</div>
+      </article>
+    ))}
+  </div>
+</section>

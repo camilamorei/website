@@ -1,0 +1,19 @@
+---
+// TryHackMe rooms split over five rows that scroll in alternating directions.
+// src/scripts/rooms-marquee.ts duplicates each row so the loop is seamless (skipped with reduced motion).
+import { useTranslations, type Lang } from '../../i18n';
+import { rooms } from '../../data/rooms';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+
+const ROWS = 5;
+const perRow = Math.ceil(rooms.length / ROWS);
+const rows = Array.from({ length: ROWS }, (_, r) => rooms.slice(r * perRow, (r + 1) * perRow));
+---
+<div class="rooms-count"><span set:html={t('projects.roomsCount').replace('{n}', String(rooms.length))} /><span set:html={t('projects.roomsDocumented')} /></div>
+<div class="rooms" id="rooms">
+  {rows.map((items, r) => (
+    <div class:list={['track', { rev: r % 2 }]} style={`--dur:${70 + r * 12}s`}>{items.map(name => <span>{name}</span>)}</div>
+  ))}
+</div>
