@@ -27,6 +27,12 @@ for (const p of PAGES) {
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', p.locale);
     await expect(page.locator('#toTop')).toHaveAttribute('aria-label', p.toTop);
     await expect(page.locator('#pjDots button').first()).toHaveAttribute('aria-label', p.dot);
+    // link-preview image: declared, and actually served as a PNG
+    const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(og).toMatch(/og\.png$/);
+    const img = await page.request.get('og.png');
+    expect(img.status()).toBe(200);
+    expect(img.headers()['content-type']).toBe('image/png');
     expect(errors).toEqual([]);
   });
 }

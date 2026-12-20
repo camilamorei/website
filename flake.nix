@@ -11,7 +11,7 @@
     {
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = [ pkgs.nodejs_22 pkgs.lychee ];
+          packages = [ pkgs.nodejs_22 pkgs.lychee pkgs.oxipng ];
         };
       });
     };

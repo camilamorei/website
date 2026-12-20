@@ -5,7 +5,7 @@ English at `/`, Portuguese at `/pt/` and Russian at `/ru/`.
 
 ## Development
 
-The toolchain (Node.js 22 and lychee) comes from the Nix flake, so nothing needs to be installed globally.
+The toolchain (Node.js 22, lychee and oxipng) comes from the Nix flake, so nothing needs to be installed globally.
 
 ```sh
 direnv allow          # once; or run `nix develop` to enter the shell by hand
@@ -22,6 +22,7 @@ npm run dev           # http://localhost:4321
 | `npm run validate` | Validates the built HTML                                             |
 | `npm test`         | Playwright smoke tests against the built site (run `build` first)    |
 | `npm run links`    | Checks every link in the built site (run `build` first)              |
+| `npm run og`       | Re-renders the link-preview image `public/og.png` from `scripts/og/` |
 
 The first `npm test` needs a browser: `npx playwright install chromium`.
 
