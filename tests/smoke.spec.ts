@@ -1,9 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const PAGES = [
-  { path: './', lang: 'en', heading: 'What I practice', description: /^Camila Moreira Maciel, offensive security/, locale: 'en_US', toTop: 'Back to top', dot: 'Go to 1' },
-  { path: 'pt/', lang: 'pt-BR', heading: 'O que eu pratico', description: /^Camila Moreira Maciel, segurança ofensiva/, locale: 'pt_BR', toTop: 'Voltar ao topo', dot: 'Ir para 1' },
-  { path: 'ru/', lang: 'ru', heading: 'Что я практикую', description: /^Camila Moreira Maciel: наступательная безопасность/, locale: 'ru_RU', toTop: 'Наверх', dot: 'Перейти к 1' },
+  { path: './', lang: 'en', ogImage: /\/og\.png$/, heading: 'What I practice', description: /^Camila Moreira Maciel, offensive security/, locale: 'en_US', toTop: 'Back to top', dot: 'Go to 1' },
+  { path: 'pt/', lang: 'pt-BR', ogImage: /\/og-pt\.png$/, heading: 'O que eu pratico', description: /^Camila Moreira Maciel, segurança ofensiva/, locale: 'pt_BR', toTop: 'Voltar ao topo', dot: 'Ir para 1' },
+  { path: 'ru/', lang: 'ru', ogImage: /\/og-ru\.png$/, heading: 'Что я практикую', description: /^Camila Moreira Maciel: наступательная безопасность/, locale: 'ru_RU', toTop: 'Наверх', dot: 'Перейти к 1' },
 ];
 
 /** Fails the test on any console error or uncaught exception. */
@@ -29,8 +29,9 @@ for (const p of PAGES) {
     await expect(page.locator('#pjDots button').first()).toHaveAttribute('aria-label', p.dot);
     // link-preview image: declared, and actually served as a PNG
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(og).toMatch(/og\.png$/);
-    const img = await page.request.get('og.png');
+    expect(og).toMatch(p.ogImage);
+    // fetch from this server, even when the build points og:image at the live domain
+    const img = await page.request.get(new URL(new URL(og!, page.url()).pathname, page.url()).href);
     expect(img.status()).toBe(200);
     expect(img.headers()['content-type']).toBe('image/png');
     expect(errors).toEqual([]);

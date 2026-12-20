@@ -22,7 +22,7 @@ npm run dev           # http://localhost:4321
 | `npm run validate` | Validates the built HTML                                             |
 | `npm test`         | Playwright smoke tests against the built site (run `build` first)    |
 | `npm run links`    | Checks every link in the built site (run `build` first)              |
-| `npm run og`       | Re-renders the link-preview image `public/og.png` from `scripts/og/` |
+| `npm run og`       | Re-renders the link-preview images (`public/og*.png`), one per language |
 
 The first `npm test` needs a browser: `npx playwright install chromium`.
 

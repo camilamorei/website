@@ -1,6 +1,7 @@
 <!doctype html>
-<!-- Link-preview card (1200×630), rendered to public/og.png by scripts/og/render.mjs.
-     A static version of the hero: same colours, fonts, avatar and wavy edge. -->
+<!-- Link-preview card (1200×630), rendered once per language by scripts/og/render.mjs,
+     which fills in the hello and subtitle lines from src/i18n. A static version of the
+     hero: same colours, fonts, avatar and wavy edge. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -20,7 +21,7 @@
   .title{position:absolute;left:72px;top:50%;transform:translateY(-50%);width:640px}
   .hello{margin:0 0 14px;font-size:24px;letter-spacing:.14em}
   h1{margin:0;font-family:"Redaction",Georgia,serif;font-weight:400;font-size:84px;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
-  .sub{margin:28px 0 0;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#C3A1E8}
+  .sub{margin:28px 0 0;max-width:600px;font-size:22px;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#C3A1E8}
   .avatar{position:absolute;right:64px;top:50%;transform:translateY(-54%);width:440px;aspect-ratio:720/715;margin:0}
   .avatar img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 30%;image-rendering:pixelated}
   .wave{position:absolute;left:0;bottom:0;width:100%;height:56px;transform:scaleY(-1)}
@@ -34,9 +35,9 @@
     camilasec.dev
   </div>
   <div class="title">
-    <p class="hello">Hello, my name is...</p>
+    <p class="hello" id="hello"></p>
     <h1>Camila Moreira Maciel</h1>
-    <p class="sub">Offensive Security · Purple Team</p>
+    <p class="sub" id="sub"></p>
   </div>
   <figure class="avatar"><img src="../../public/img/avatar.webp" alt=""></figure>
   <!-- same paths and colours as the hero's bottom edge (src/components/Wave.astro) -->
