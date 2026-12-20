@@ -17,9 +17,9 @@ const links = [
   { href: '#contact', label: t('nav.contact') },
 ];
 ---
-<a class="brand" href="#intro" aria-label={`${profile.name}, home`}><EyeLogo ticks /></a>
+<a class="brand" href="#intro" aria-label={t('a11y.home', { name: profile.name })}><EyeLogo ticks /></a>
 <header class="topnav">
-  <nav class="nav" aria-label="Sections">
+  <nav class="nav" aria-label={t('a11y.sections')}>
     {links.map(l => <a href={l.href}>{l.label}</a>)}
   </nav>
 </header>

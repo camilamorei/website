@@ -44,4 +44,15 @@ export default {
   'footer.small': 'CTF, лаборатории и проекты по безопасности. Давайте поговорим.',
   'footer.sayHi': 'Скажите привет',
   'footer.copy': '© 2026 Camila Moreira Maciel · сделано с нуля в Бразилии',
+
+  'meta.description': 'Camila Moreira Maciel: наступательная безопасность и purple team. Лаборатории, правила обнаружения и write-ups.',
+  'meta.ogDescription': 'Портфолио по наступательной безопасности и purple team.',
+  'a11y.home': '{name}, главная',
+  'a11y.sections': 'Разделы',
+  'a11y.intro': 'Вступление',
+  'a11y.language': 'Язык: EN / PT / RU',
+  'a11y.prevProjects': 'Предыдущие проекты',
+  'a11y.nextProjects': 'Следующие проекты',
+  'a11y.goToPage': 'Перейти к {n}',
+  'a11y.toTop': 'Наверх',
 } satisfies Record<keyof typeof en, string>;

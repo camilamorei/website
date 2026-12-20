@@ -22,7 +22,7 @@ if (track && prev && next && dots && count) {
       for (let k = 0; k < n; k++) {
         const b = document.createElement('button');
         b.type = 'button';
-        b.setAttribute('aria-label', 'Go to ' + (k + 1));
+        b.setAttribute('aria-label', dots!.dataset.label!.replace('{n}', String(k + 1)));
         b.addEventListener('click', () => { i = k; render(); });
         dots!.appendChild(b);
       }

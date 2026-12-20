@@ -8,7 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
-<section class="intro" id="intro" aria-label="Intro">
+<section class="intro" id="intro" aria-label={t('a11y.intro')}>
   <div class="intro-pin">
     <Wave edge="bottom" class="hero-wave" />
     <figure class="hero-photo"><img src={asset('img/avatar.webp')} width="720" height="715" alt={`Pixel art avatar of ${profile.name}`}></figure>

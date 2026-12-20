@@ -1,9 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const PAGES = [
-  { path: './', lang: 'en', heading: 'What I practice' },
-  { path: 'pt/', lang: 'pt-BR', heading: 'O que eu pratico' },
-  { path: 'ru/', lang: 'ru', heading: 'Что я практикую' },
+  { path: './', lang: 'en', heading: 'What I practice', description: /^Camila Moreira Maciel, offensive security/, locale: 'en_US', toTop: 'Back to top', dot: 'Go to 1' },
+  { path: 'pt/', lang: 'pt-BR', heading: 'O que eu pratico', description: /^Camila Moreira Maciel, segurança ofensiva/, locale: 'pt_BR', toTop: 'Voltar ao topo', dot: 'Ir para 1' },
+  { path: 'ru/', lang: 'ru', heading: 'Что я практикую', description: /^Camila Moreira Maciel: наступательная безопасность/, locale: 'ru_RU', toTop: 'Наверх', dot: 'Перейти к 1' },
 ];
 
 /** Fails the test on any console error or uncaught exception. */
@@ -22,6 +22,11 @@ for (const p of PAGES) {
     await expect(page.locator('h1')).toHaveText('Camila Moreira Maciel');
     await expect(page.locator('#skills h2')).toHaveText(p.heading);
     await expect(page.locator(`link[rel=alternate][hreflang="${p.lang}"]`)).toHaveCount(1);
+    // search snippet, link-preview locale and screen-reader labels are in the page's language
+    await expect(page.locator('meta[name=description]')).toHaveAttribute('content', p.description);
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', p.locale);
+    await expect(page.locator('#toTop')).toHaveAttribute('aria-label', p.toTop);
+    await expect(page.locator('#pjDots button').first()).toHaveAttribute('aria-label', p.dot);
     expect(errors).toEqual([]);
   });
 }

@@ -1,5 +1,5 @@
 ---
-import type { Lang } from '../i18n';
+import { useTranslations, type Lang } from '../i18n';
 import Base from '../layouts/Base.astro';
 import TopNav from './TopNav.astro';
 import Hero from './Hero.astro';
@@ -13,6 +13,7 @@ import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 <Base lang={lang}>
   <TopNav lang={lang} />
@@ -24,7 +25,7 @@ const { lang } = Astro.props;
     <Projects lang={lang} />
     <Contact lang={lang} />
     <div class="trail-dot" aria-hidden="true"></div><div class="trail-ring" aria-hidden="true"></div>
-    <a class="to-top" id="toTop" href="#intro" aria-label="Back to top"><Icon name="arrow-up" /></a>
+    <a class="to-top" id="toTop" href="#intro" aria-label={t('a11y.toTop')}><Icon name="arrow-up" /></a>
     <Footer lang={lang} />
   </div>
 </Base>

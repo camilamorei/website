@@ -16,9 +16,13 @@ export type Text = string | Localized;
 export type UIKey = keyof typeof en;
 const UI: Record<Lang, Record<UIKey, string>> = { en, pt, ru };
 
-/** Returns a lookup for the page's UI strings. Values may contain trusted inline HTML. */
+/**
+ * Returns a lookup for the page's UI strings. Values may contain trusted inline HTML.
+ * `{name}` placeholders are filled from `vars`, e.g. t('projects.roomsCount', { n: 136 }).
+ */
 export function useTranslations(lang: Lang) {
-  return (key: UIKey) => UI[lang][key];
+  return (key: UIKey, vars: Record<string, string | number> = {}) =>
+    UI[lang][key].replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m));
 }
 
 /** Picks the right language from a Text value. */

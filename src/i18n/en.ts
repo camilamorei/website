@@ -45,4 +45,17 @@ export default {
   'footer.small': "CTFs, labs and security projects. Let's talk.",
   'footer.sayHi': 'Say hi',
   'footer.copy': '© 2026 Camila Moreira Maciel · built from scratch in Brazil',
+
+  // Not visible: search results and link previews
+  'meta.description': 'Camila Moreira Maciel, offensive security and purple team. Labs, detections and write-ups.',
+  'meta.ogDescription': 'Offensive security and purple team portfolio.',
+  // Not visible: screen-reader labels
+  'a11y.home': '{name}, home',
+  'a11y.sections': 'Sections',
+  'a11y.intro': 'Intro',
+  'a11y.language': 'Language: EN / PT / RU',
+  'a11y.prevProjects': 'Previous projects',
+  'a11y.nextProjects': 'Next projects',
+  'a11y.goToPage': 'Go to {n}',
+  'a11y.toTop': 'Back to top',
 };

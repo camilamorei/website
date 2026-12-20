@@ -44,4 +44,15 @@ export default {
   'footer.small': 'CTFs, labs e projetos de segurança. Vamos conversar.',
   'footer.sayHi': 'Diga oi',
   'footer.copy': '© 2026 Camila Moreira Maciel · feito do zero no Brasil',
+
+  'meta.description': 'Camila Moreira Maciel, segurança ofensiva e purple team. Labs, detecções e write-ups.',
+  'meta.ogDescription': 'Portfólio de segurança ofensiva e purple team.',
+  'a11y.home': '{name}, início',
+  'a11y.sections': 'Seções',
+  'a11y.intro': 'Introdução',
+  'a11y.language': 'Idioma: EN / PT / RU',
+  'a11y.prevProjects': 'Projetos anteriores',
+  'a11y.nextProjects': 'Próximos projetos',
+  'a11y.goToPage': 'Ir para {n}',
+  'a11y.toTop': 'Voltar ao topo',
 } satisfies Record<keyof typeof en, string>;
