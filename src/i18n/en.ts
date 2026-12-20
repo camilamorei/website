@@ -49,6 +49,7 @@ export default {
   // Not visible: search results and link previews
   'meta.description': 'Camila Moreira Maciel, offensive security and purple team. Labs, detections and write-ups.',
   'meta.ogDescription': 'Offensive security and purple team portfolio.',
+  'meta.ogImageAlt': 'Camila Moreira Maciel, offensive security and purple team, next to her pixel-art avatar',
   // Not visible: screen-reader labels
   'a11y.home': '{name}, home',
   'a11y.sections': 'Sections',

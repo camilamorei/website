@@ -47,6 +47,7 @@ export default {
 
   'meta.description': 'Camila Moreira Maciel, segurança ofensiva e purple team. Labs, detecções e write-ups.',
   'meta.ogDescription': 'Portfólio de segurança ofensiva e purple team.',
+  'meta.ogImageAlt': 'Camila Moreira Maciel, segurança ofensiva e purple team, ao lado do seu avatar em pixel art',
   'a11y.home': '{name}, início',
   'a11y.sections': 'Seções',
   'a11y.intro': 'Introdução',

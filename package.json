@@ -9,7 +9,8 @@
     "check": "astro check",
     "validate": "html-validate \"dist/**/*.html\"",
     "test": "playwright test",
-    "links": "bash scripts/check-links.sh"
+    "links": "bash scripts/check-links.sh",
+    "og": "node scripts/og/render.mjs && oxipng -o 4 --strip safe public/og.png public/og-pt.png public/og-ru.png"
   },
   "dependencies": {
     "astro": "7.5.2",
