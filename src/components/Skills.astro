@@ -1,0 +1,25 @@
+---
+import { useTranslations, tx, type Lang } from '../i18n';
+import { skills } from '../data/skills';
+import Wave from './Wave.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="skills" class="skills band band-b">
+  <Wave edge="top" />
+  <Wave edge="bottom" />
+  <div class="skills-head">
+    <p class="sk-eyebrow" set:html={t('skills.eyebrow')} />
+    <h2 set:html={t('skills.heading')} />
+    <p set:html={t('skills.intro')} />
+  </div>
+  <div class="skill-grid">
+    {skills.map(s => (
+      <article class="skill" data-reveal style={s.delay ? `--d:${s.delay}ms` : undefined}><span class="skill-ico"><Icon name={s.icon} /></span>
+        <h3 set:html={tx(s.title, lang)} /><p set:html={tx(s.body, lang)} /></article>
+    ))}
+  </div>
+</section>

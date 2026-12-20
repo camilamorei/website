@@ -1,0 +1,23 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+import { profile } from '../data/profile';
+import EyeLogo from './EyeLogo.astro';
+import Garden from './Garden.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<footer class="gf">
+  <Garden />
+  <div class="gf-body">
+    <div class="gf-cols">
+      <div class="gf-me"><p class="gf-name"><EyeLogo /><span>{profile.name}</span></p><p class="gf-tag" set:html={t('footer.tag')} /></div>
+      <div class="gf-mid"><h4 class="gf-status" set:html={t('footer.status')} /><p class="gf-small" set:html={t('footer.small')} /><a class="gf-btn" href="#contact">Get in touch <i>→</i></a><a class="gf-link" href={profile.github} target="_blank" rel="noopener">See my GitHub</a></div>
+      <div class="gf-hi"><h4 set:html={t('footer.sayHi')} /><div class="gf-icons"><a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a><a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a><a href="#contact" aria-label="E-mail"><Icon name="mail" /></a></div></div>
+    </div>
+    <span class="gf-div" aria-hidden="true"></span>
+    <p class="gf-copy" set:html={t('footer.copy')} />
+  </div>
+</footer>

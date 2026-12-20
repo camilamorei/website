@@ -1,0 +1,29 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="contact" class="contact">
+  <div class="skills-head">
+    <h2 set:html={t('contact.heading')} />
+    <p set:html={t('contact.intro')} />
+  </div>
+  <div class="contact-grid">
+    <a class="contact-card" href={profile.github} target="_blank" rel="noopener" data-reveal>
+      <span class="skill-ico"><Icon name="github" /></span>
+      <span class="contact-label">GitHub</span><span class="contact-handle">{profile.githubLabel} <i>↗</i></span>
+    </a>
+    <a class="contact-card" href={profile.linkedin} target="_blank" rel="noopener" data-reveal style="--d:90ms">
+      <span class="skill-ico"><Icon name="linkedin" /></span>
+      <span class="contact-label">LinkedIn</span><span class="contact-handle">{profile.linkedinLabel} <i>↗</i></span>
+    </a>
+    <a class="contact-card" href={`mailto:${profile.email}`} data-reveal style="--d:180ms">
+      <span class="skill-ico"><Icon name="mail" /></span>
+      <span class="contact-label">E-mail</span><span class="contact-handle">{profile.email}</span>
+    </a>
+  </div>
+</section>

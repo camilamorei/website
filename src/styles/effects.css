@@ -1,0 +1,16 @@
+/* Floating extras: back-to-top button and the pointer trail (desktop only). */
+.to-top{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:#7B337E;color:#fff;opacity:0;pointer-events:none;translate:0 10px;transition:opacity .3s,translate .3s,background .2s}
+.to-top.show{opacity:1;pointer-events:auto;translate:0 0}
+.to-top:hover{background:#934097}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* a small lilac dot follows the pointer and a ring trails behind it */
+.trail-dot,.trail-ring{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.trail-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#C3A1E8}
+.trail-ring{width:30px;height:30px;margin:-15px 0 0 -15px;border:1px solid rgba(195,161,232,.55)}
+.trail-on .trail-dot,.trail-on .trail-ring{opacity:1}
+.trail-hover .trail-ring{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:#C3A1E8;background:rgba(195,161,232,.08)}
+.trail-hover .trail-dot{background:#F5D5E0}
+@media (hover:none),(pointer:coarse){.trail-dot,.trail-ring{display:none}}
+@media (prefers-reduced-motion:reduce){.intro-pin::before{animation:none}.trail-dot,.trail-ring{display:none}}

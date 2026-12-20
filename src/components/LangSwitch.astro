@@ -1,0 +1,13 @@
+---
+// PT / EN / RU switch. Each language is its own page; src/scripts/lang-switch.ts handles clicks.
+import { langPath, useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const codes: Lang[] = ['pt', 'en', 'ru'];
+---
+<button class="lang" id="lang" type="button" aria-label={t('a11y.language')}
+  data-current={lang} data-href-en={langPath('en')} data-href-pt={langPath('pt')} data-href-ru={langPath('ru')}>{
+  codes.map((c, i) => <Fragment>{i > 0 && <i>/</i>}<span data-l={c} class:list={{ on: c === lang }}>{c.toUpperCase()}</span></Fragment>)
+}</button>

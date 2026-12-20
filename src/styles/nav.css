@@ -1,0 +1,37 @@
+/* Fixed chrome: eye logo (top left), section menu (top center), language switch (top right). */
+.eye{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eye .pupil{fill:currentColor;stroke:none}
+.brand{position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));margin-top:6px;
+  display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#fff;
+  background:color-mix(in srgb,#000 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.brand .eye{width:28px;height:28px}
+.brand .pupil{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-origin:16px 16px}
+.brand:hover .pupil{transform:scale(1.35)}
+.brand:focus-visible{outline:1px solid #fff;outline-offset:2px}
+
+.topnav{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
+.topnav .nav{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;padding:6px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.6)}
+.topnav .nav a{display:inline-flex;align-items:center;line-height:1;gap:10px;padding:9px 16px;border:0;border-radius:999px;background:transparent;
+  text-decoration:none;position:relative;overflow:hidden;transition:color .3s,border-color .3s}
+/* underline that grows from the left on hover and under the current section */
+.nav a::before{content:"";position:absolute;left:18px;right:18px;bottom:6px;height:1px;transform:scaleX(0);transform-origin:left;background:var(--accent);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover,.nav a:focus-visible{color:var(--fg)}
+.nav a:hover::before,.nav a:focus-visible::before{transform:scaleX(1)}
+.topnav .nav a.on{color:#fff}
+.topnav .nav a.on::before{transform:scaleX(1)}
+
+.lang{all:unset;cursor:pointer;position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-family:var(--body);font-size:14px;font-weight:500;color:rgba(255,255,255,.45);
+  background:color-mix(in srgb,#000 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-top:6px}
+.lang i{font-style:normal;opacity:.5}
+.lang span{transition:color .3s}
+.lang:hover span{color:rgba(255,255,255,.75)}
+.lang span.on,.lang:hover span.on{color:#fff}
+.lang:focus-visible{outline:1px solid #fff;outline-offset:2px}
+
+@media (max-width:760px){
+  .topnav{justify-content:flex-start;padding-left:60px;padding-right:88px}
+  .topnav .nav a{padding:8px 9px;font-size:13px}
+}

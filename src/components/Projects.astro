@@ -1,0 +1,33 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+import { projects } from '../data/projects';
+import Wave from './Wave.astro';
+import FeaturedProject from './FeaturedProject.astro';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="projects" class="pj">
+  <Wave edge="top" />
+  <Wave edge="bottom" />
+  <div class="pj-head">
+    <p class="pj-eyebrow" set:html={t('projects.eyebrow')} />
+    <h2 set:html={t('projects.heading')} />
+    <p class="pj-sub" set:html={t('projects.intro')} />
+  </div>
+
+  <FeaturedProject lang={lang} />
+
+  <div class="pj-slider">
+    <button type="button" class="pj-arrow prev" aria-label={t('a11y.prevProjects')}>‹</button>
+    <div class="pj-viewport">
+      <div class="pj-track" id="pjTrack">
+        {projects.map(p => <ProjectCard project={p} lang={lang} />)}
+      </div>
+    </div>
+    <button type="button" class="pj-arrow next" aria-label={t('a11y.nextProjects')}>›</button>
+  </div>
+  <div class="pj-nav"><span class="pj-count" id="pjCount"></span><div class="pj-dots" id="pjDots" data-label={t('a11y.goToPage')}></div></div>
+</section>

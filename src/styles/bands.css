@@ -1,0 +1,9 @@
+/* Full-width tinted bands with wavy top and bottom edges (Practice and Projects). */
+.pj-wave{position:absolute;left:calc(50% - 50vw);width:100vw;height:clamp(46px,5vw,70px);pointer-events:none}
+.pj-wave svg{display:block;width:100%;height:100%}
+.pj-wave.top{top:0}
+.pj-wave.bottom{bottom:0;transform:scaleY(-1)}
+
+.band{position:relative;padding-block:clamp(120px,12vw,160px)}
+.band::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw}
+.band-b::before{background:radial-gradient(60% 70% at 85% 25%,rgba(102,103,171,.28),transparent 70%),radial-gradient(55% 70% at 10% 85%,rgba(66,13,75,.55),transparent 70%),linear-gradient(180deg,#0E0A16,#0A0810)}

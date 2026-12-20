@@ -1,0 +1,19 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+import { technologies } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="about" class="narrow ab">
+  <p class="ab-eyebrow" set:html={t('about.eyebrow')} />
+  <h2 class="ab-title">Camila <em>Moreira Maciel</em></h2>
+  <p class="ab-tagline" set:html={t('about.tagline')} />
+  <p class="ab-p" set:html={t('about.p1')} />
+  <p class="ab-p" set:html={t('about.p2')} />
+  <p class="ab-p" set:html={t('about.p3')} />
+  <div class="ab-cols">
+    <div><h4 class="ab-h" set:html={t('about.techHeading')} /><ul class="ab-chips">{technologies.map(tech => <li>{tech}</li>)}</ul></div>
+  </div>
+</section>

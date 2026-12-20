@@ -1,0 +1,22 @@
+---
+import { useTranslations, asset, type Lang } from '../i18n';
+import { profile } from '../data/profile';
+import Wave from './Wave.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="intro" id="intro" aria-label={t('a11y.intro')}>
+  <div class="intro-pin">
+    <Wave edge="bottom" class="hero-wave" />
+    <figure class="hero-photo"><img src={asset('img/avatar.webp')} width="720" height="715" alt={`Pixel art avatar of ${profile.name}`}></figure>
+    <div class="intro-title" id="intro-title">
+      <p class="hello" set:html={t('hero.hello')} />
+      <h1>{profile.name}</h1>
+      <p class="sub" set:html={t('hero.sub')} />
+      <div class="cta"><a class="btn solid" href="#projects" set:html={t('hero.getStarted')} /><a class="btn" href="#about" set:html={t('hero.learnMore')} /><span class="hero-soc"><a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a><a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a></span></div>
+    </div>
+  </div>
+</section>

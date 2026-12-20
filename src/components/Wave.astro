@@ -1,0 +1,21 @@
+---
+// Three-layer wavy band edge (pink, lilac, black). "top" sits at a section's top edge;
+// "bottom" is the mirrored variant (flipped with CSS), also used under the hero.
+interface Props { edge: 'top' | 'bottom'; class?: string }
+const { edge, class: extra } = Astro.props;
+
+const layers = {
+  top: [
+    'M0 0H1440V38C1240 70 1080 18 880 30C680 42 520 78 300 56C180 44 80 28 0 42Z',
+    'M0 0H1440V30C1250 58 1090 10 890 22C690 34 520 68 300 46C180 34 80 20 0 32Z',
+    'M0 0H1440V14C1250 40 1090 2 890 10C690 20 520 50 300 32C180 22 80 8 0 18Z',
+  ],
+  bottom: [
+    'M0 0H1440V40C1220 66 1060 20 860 34C660 48 500 76 280 54C170 44 70 30 0 44Z',
+    'M0 0H1440V32C1230 56 1070 12 870 26C670 38 500 66 280 46C170 36 70 22 0 34Z',
+    'M0 0H1440V16C1230 40 1070 4 870 14C670 24 500 50 280 34C170 26 70 12 0 20Z',
+  ],
+}[edge];
+const fills = ['#F2C9DD', '#E9E0F2', '#000'];
+---
+<div class:list={['pj-wave', edge, extra]} aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none">{layers.map((d, i) => <path d={d} fill={fills[i]} />)}</svg></div>

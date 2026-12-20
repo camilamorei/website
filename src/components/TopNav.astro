@@ -1,0 +1,26 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+import EyeLogo from './EyeLogo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { profile } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { href: '#intro', label: t('nav.home') },
+  { href: '#about', label: t('nav.about') },
+  { href: '#skills', label: t('nav.practice') },
+  { href: '#certifications', label: t('nav.certifications') },
+  { href: '#projects', label: t('nav.projects') },
+  { href: '#contact', label: t('nav.contact') },
+];
+---
+<a class="brand" href="#intro" aria-label={t('a11y.home', { name: profile.name })}><EyeLogo ticks /></a>
+<header class="topnav">
+  <nav class="nav" aria-label={t('a11y.sections')}>
+    {links.map(l => <a href={l.href}>{l.label}</a>)}
+  </nav>
+</header>
+<LangSwitch lang={lang} />

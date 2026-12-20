@@ -1,0 +1,74 @@
+# Builds and checks the site on every push and pull request; deploys master to GitHub Pages.
+# Requires Settings → Pages → Source: "GitHub Actions".
+name: Site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same toolchain as local development: Node from the flake's dev shell.
+      - uses: cachix/install-nix-action@v32
+
+      # Pages' URL and base path: /website until a custom domain is set, then the domain root.
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Install dependencies
+        run: nix develop --command npm ci
+
+      - name: Type-check (includes the translation keys)
+        run: nix develop --command npm run check
+
+      - name: Build
+        run: nix develop --command npm run build
+        env:
+          SITE: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Validate HTML
+        run: nix develop --command npm run validate
+
+      - name: Smoke tests
+        run: nix develop --command sh -c 'npx playwright install --with-deps chromium && npm test'
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Check links
+        run: nix develop --command npm run links
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

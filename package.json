@@ -1,0 +1,25 @@
+{
+  "name": "camilasec-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate": "html-validate \"dist/**/*.html\"",
+    "test": "playwright test",
+    "links": "bash scripts/check-links.sh"
+  },
+  "dependencies": {
+    "astro": "7.5.2",
+    "lenis": "1.1.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "html-validate": "11.29.0",
+    "typescript": "6.0.3"
+  }
+}
