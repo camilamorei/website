@@ -1,0 +1,17 @@
+/* Design tokens. Type scale: display (name) > h2 (section) > card title / body > mono caption. */
+:root{
+  --t-body:16px;
+  --t-caption:12px;
+  --bg:#000000;
+  --fg:#FFFFFF;
+  --muted:#FFFFFF;
+  --line:rgba(255,255,255,.14);
+  --line-hi:rgba(255,255,255,.3);
+  --accent:#FFFFFF;
+  --link:#C3A1E8;
+  --sunken:#000000;
+  --display:"Redaction",Georgia,serif;
+  --body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}

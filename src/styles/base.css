@@ -1,0 +1,39 @@
+/* Reset, page shell and shared pieces (headings, focus, reveal-on-scroll, smooth scroll). */
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px);
+  scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;padding:0;overflow-x:clip;background:#000;color:var(--fg);font-size:14px;font-family:var(--body)}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+::selection{background:var(--fg);color:var(--bg)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+
+/* layout: a centered column; full-bleed bands break out of it with 100vw tricks */
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(28px,6vw,56px) 40px;display:grid;gap:clamp(72px,12vw,128px)}
+.narrow{max-width:900px;width:100%;justify-self:center}
+section{display:grid;gap:40px;scroll-margin-top:24px}
+#skills,#certifications,#contact{scroll-margin-top:80px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,5.5vw,60px);letter-spacing:-.02em;margin:0;line-height:1.05;color:#fff}
+
+/* section heading block shared by Practice and Contact: eyebrow, title with italic accent, intro */
+.skills-head{text-align:center;display:grid;justify-items:center;gap:12px}
+.skills-head p{margin:0;max-width:52ch;font-size:var(--t-body);line-height:1.6;color:rgba(255,255,255,.65)}
+.skills-head p:last-child{font-family:var(--display);font-size:18px;line-height:1.55;color:rgba(255,255,255,.62)}
+.skills-head h2 em{font-style:italic;color:#C3A1E8}
+
+/* smooth inertial scroll (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* reveal on scroll: only when JS is on and motion is allowed (the `js` class, see Base.astro) */
+.js [data-reveal]{opacity:0;translate:0 40px;transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms),translate 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.js [data-reveal].in{opacity:1;translate:0 0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}

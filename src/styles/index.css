@@ -1,0 +1,15 @@
+/* Global stylesheet, imported once by Base.astro. Plain (unscoped) CSS so selectors keep
+   their natural specificity; files are ordered from shared foundations to page sections. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./nav.css";
+@import "./hero.css";
+@import "./about.css";
+@import "./bands.css";
+@import "./skills.css";
+@import "./certifications.css";
+@import "./projects.css";
+@import "./demos.css";
+@import "./contact.css";
+@import "./footer.css";
+@import "./effects.css";

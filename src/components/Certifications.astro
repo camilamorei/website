@@ -13,7 +13,7 @@ const t = useTranslations(lang);
     <h2 set:html={t('certs.heading')} />
     <p class="cg-sub" set:html={t('certs.intro')} />
   </div>
-  <div class="xp cg-grid">
+  <div class="cg-grid">
     {certifications.map((c, i) => (
       <article class="cg-card" data-reveal style={`--d:${i * 90}ms`}>
         <div class="cg-top"><span class={`cg-ico cg-${c.logo}`}><BrandLogo name={c.logo} /></span><time datetime={c.date.iso}>{tx(c.date.label, lang)}</time></div>
