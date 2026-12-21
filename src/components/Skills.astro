@@ -4,6 +4,8 @@ import { skills } from '../data/skills';
 import Wave from './Wave.astro';
 import Icon from './Icon.astro';
 import NightSky from './NightSky.astro';
+import CodeCard from './deco/CodeCard.astro';
+import PixelIcon from './deco/PixelIcon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,6 +15,15 @@ const t = useTranslations(lang);
   <NightSky scene="stars" id="skills" />
   <Wave edge="top" />
   <Wave edge="bottom" />
+  <CodeCard title="~ recon" x="calc(100% - min(340px,32vw) - 8px)" y="clamp(56px,7vw,96px)" lines={[
+    ['$ nmap -sV 10.10.11.42', 'kw'],
+    ['Starting Nmap 7.95', 'cm'],
+    'PORT     STATE  SERVICE',
+    ['22/tcp   open   ssh', 'ok'],
+    ['80/tcp   open   http', 'ok'],
+    ['443/tcp  open   https', 'ok'],
+  ]} />
+  <PixelIcon name="spark" x="56%" y="14%" px={4} tone="white" delay={-2} />
   <div class="skills-head">
     <p class="sk-eyebrow" set:html={t('skills.eyebrow')} />
     <h2 set:html={t('skills.heading')} />

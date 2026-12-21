@@ -10,11 +10,10 @@ export default {
 
   'hero.hello': 'Olá, meu nome é...',
   'hero.sub': 'Segurança Ofensiva · Purple Team',
-  'hero.getStarted': 'Começar',
-  'hero.learnMore': 'Saiba mais',
+  'hero.getStarted': 'Meus projetos',
+  'hero.learnMore': 'Sobre mim',
 
   'about.eyebrow': 'Sobre mim',
-  'about.tagline': 'Cibersegurança · Tecnologia',
   'about.p1': 'Sou estudante de cibersegurança no Brasil, com foco em segurança ofensiva e uma abordagem de purple team. Quando estudo um ataque, também quero entendê-lo pelo lado de quem defende, que telemetria ele gera e como pode ser detectado.',
   'about.p2': 'A maior parte da minha prática acontece nos meus próprios labs. No meu <a href="https://github.com/camilamorei/adversary-emulation-lab" target="_blank" rel="noopener">lab de emulação de adversário</a> reproduzo técnicas do MITRE ATT&amp;CK no Linux, como acesso a credenciais pelo /etc/shadow, reverse shells via /dev/tcp e persistência via cron, capturo a atividade com o auditd e transformo em regras Sigma convertidas para o Splunk. No lado web, pratico no <a href="https://github.com/camilamorei/juice-shop-security-audit" target="_blank" rel="noopener">OWASP Juice Shop</a> e nos <a href="https://github.com/camilamorei/portswigger-web-security-academy" target="_blank" rel="noopener">labs da PortSwigger</a> com o Burp Suite, principalmente controle de acesso, IDOR e SQL injection, e documento <a href="https://github.com/camilamorei/htb-writeups" target="_blank" rel="noopener">máquinas do Hack The Box</a> passo a passo.',
   'about.p3': 'Para Active Directory, escrevi <a href="https://github.com/camilamorei/detection-as-code" target="_blank" rel="noopener">regras Sigma</a> para Kerberoasting, AS-REP Roasting, DCSync e Pass-the-Hash com base em eventos de segurança do Windows. Também montei um <a href="https://github.com/camilamorei/personal-siem-lab" target="_blank" rel="noopener">SIEM no Splunk</a> com buscas de correlação em SPL para força bruta e password spraying, e analisei <a href="https://github.com/camilamorei/network-traffic-analysis" target="_blank" rel="noopener">capturas de pacotes</a> com o TShark para investigar fragmentação IPv4 e tráfego malformado.',
@@ -57,4 +56,6 @@ export default {
   'a11y.nextProjects': 'Próximos projetos',
   'a11y.goToPage': 'Ir para {n}',
   'a11y.toTop': 'Voltar ao topo',
+  'a11y.terminal': 'Abrir terminal',
+  'a11y.closeTerminal': 'Fechar terminal',
 } satisfies Record<keyof typeof en, string>;

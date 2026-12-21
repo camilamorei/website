@@ -1,10 +1,8 @@
-/* About: eyebrow, serif title with italic accent, linked paragraphs, technology chips. */
+/* About: a mid-size "About me" title in the eyebrow style, linked paragraphs, then
+   technology chips. */
 .ab{gap:0;max-width:760px}
-.ab-eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#C3A1E8}
-.ab-eyebrow::before,.ab-eyebrow::after{content:"";width:32px;height:1px;background:rgba(195,161,232,.4)}
-.ab-title{font-family:var(--display);font-weight:700;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.01em;margin:0 0 30px;text-wrap:balance}
-.ab-title em{font-weight:400;font-style:italic;color:#C3A1E8}
-.ab-tagline{margin:-14px 0 28px;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#C3A1E8}
+.ab .ab-head{justify-content:flex-start;gap:18px;margin:0 0 clamp(28px,3.5vw,40px);font-size:clamp(17px,1.6vw,22px);font-weight:500;line-height:1.2;letter-spacing:.22em;color:#C3A1E8}
+.ab .ab-head::before,.ab .ab-head::after{width:clamp(36px,4vw,56px)}
 .ab-p{margin:0 0 18px;font-size:16px;line-height:1.75;color:rgba(255,255,255,.72);max-width:68ch}
 .ab-p a{color:#C3A1E8;text-decoration:underline;text-decoration-color:rgba(195,161,232,.45);text-underline-offset:3px;transition:text-decoration-color .2s}
 .ab-p a:hover{text-decoration-color:#C3A1E8}

@@ -5,6 +5,7 @@ import Wave from './Wave.astro';
 import NightSky from './NightSky.astro';
 import FeaturedProject from './FeaturedProject.astro';
 import ProjectCard from './ProjectCard.astro';
+import BinaryBg from './deco/BinaryBg.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -14,6 +15,7 @@ const t = useTranslations(lang);
   <NightSky scene="stars" id="projects" />
   <Wave edge="top" />
   <Wave edge="bottom" />
+  <BinaryBg message="offensive security · purple team" />
   <div class="pj-head">
     <p class="pj-eyebrow" set:html={t('projects.eyebrow')} />
     <h2 set:html={t('projects.heading')} />

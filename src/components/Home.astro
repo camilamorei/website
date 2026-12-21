@@ -10,6 +10,7 @@ import Projects from './Projects.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import Icon from './Icon.astro';
+import Terminal from './Terminal.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -25,6 +26,7 @@ const t = useTranslations(lang);
     <Projects lang={lang} />
     <Contact lang={lang} />
     <div class="trail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <Terminal lang={lang} />
     <a class="to-top" id="toTop" href="#intro" aria-label={t('a11y.toTop')}><Icon name="arrow-up" /></a>
     <Footer lang={lang} />
   </div>

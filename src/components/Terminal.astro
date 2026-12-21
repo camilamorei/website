@@ -1,0 +1,15 @@
+---
+// A working shell in the corner: src/scripts/terminal.ts unhides the button and runs the
+// commands. Output is English in every language, like the hero's whoami prompt.
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<button type="button" class="shell-btn" id="shellBtn" hidden aria-label={t('a11y.terminal')} aria-controls="shell" aria-expanded="false"><span aria-hidden="true">&gt;_</span></button>
+<div class="shell" id="shell" role="dialog" aria-label="Terminal" hidden>
+  <div class="shell-bar"><span>camila@camilasec: ~</span><button type="button" class="shell-x" id="shellClose" aria-label={t('a11y.closeTerminal')}>×</button></div>
+  <div class="shell-out" id="shellOut" data-lenis-prevent aria-live="polite"></div>
+  <form class="shell-in" id="shellForm"><label for="shellInput" class="shell-ps">camila@sec:~$</label><input id="shellInput" type="text" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="submit" class="sr-only">Run</button></form>
+</div>

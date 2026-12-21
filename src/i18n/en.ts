@@ -11,11 +11,10 @@ export default {
 
   'hero.hello': 'Hello, my name is...',
   'hero.sub': 'Offensive Security · Purple Team',
-  'hero.getStarted': 'Get Started',
-  'hero.learnMore': 'Learn More',
+  'hero.getStarted': 'My projects',
+  'hero.learnMore': 'About me',
 
   'about.eyebrow': 'About me',
-  'about.tagline': 'Cybersecurity · Technology',
   'about.p1': "I'm a cybersecurity student from Brazil focused on offensive security, with a purple team approach. When I study an attack, I also want to understand it from the defender's side, what telemetry it generates and how it can be detected.",
   'about.p2': 'Most of my practice happens in my own labs. In my <a href="https://github.com/camilamorei/adversary-emulation-lab" target="_blank" rel="noopener">adversary emulation lab</a> I reproduce MITRE ATT&amp;CK techniques on Linux, such as credential access through /etc/shadow, reverse shells over /dev/tcp and persistence via cron, capture the activity with auditd and turn it into Sigma rules converted to Splunk. On the web side I work through <a href="https://github.com/camilamorei/juice-shop-security-audit" target="_blank" rel="noopener">OWASP Juice Shop</a> and the <a href="https://github.com/camilamorei/portswigger-web-security-academy" target="_blank" rel="noopener">PortSwigger labs</a> with Burp Suite, mostly access control, IDOR and SQL injection, and I document <a href="https://github.com/camilamorei/htb-writeups" target="_blank" rel="noopener">Hack The Box machines</a> step by step.',
   'about.p3': 'For Active Directory, I wrote <a href="https://github.com/camilamorei/detection-as-code" target="_blank" rel="noopener">Sigma rules</a> for Kerberoasting, AS-REP Roasting, DCSync and Pass-the-Hash based on Windows security events. I also set up a <a href="https://github.com/camilamorei/personal-siem-lab" target="_blank" rel="noopener">Splunk SIEM</a> with SPL correlation searches for brute force and password spraying, and analyzed <a href="https://github.com/camilamorei/network-traffic-analysis" target="_blank" rel="noopener">packet captures</a> with TShark to investigate IPv4 fragmentation and malformed traffic.',
@@ -60,4 +59,6 @@ export default {
   'a11y.nextProjects': 'Next projects',
   'a11y.goToPage': 'Go to {n}',
   'a11y.toTop': 'Back to top',
+  'a11y.terminal': 'Open terminal',
+  'a11y.closeTerminal': 'Close terminal',
 };

@@ -1,0 +1,70 @@
+/* Hacker layer: the boot screen on the first visit of a session, the corner terminal and the
+   page-wide glitch its easter eggs trigger. */
+
+/* boot: Base.astro adds .boot before first paint so the page never flashes; the cover lifts
+   by itself after 6s in case the script never runs */
+.boot body::after{content:"";position:fixed;inset:0;z-index:100;background:#030106;animation:bootLift 0s 6s forwards}
+@keyframes bootLift{to{visibility:hidden}}
+.bootscr{position:fixed;inset:0;z-index:101;overflow:hidden;padding:clamp(18px,4vw,48px);background:#030106;
+  font-family:var(--mono);font-size:clamp(11px,1.05vw,14px);line-height:1.55;color:#E4D4F5}
+.bootscr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
+.bootscr p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bootscr .ok{color:#C3A1E8}
+.bootscr .dim{color:rgba(228,212,245,.45)}
+.bootscr .cmd{color:#fff}
+.bootscr .vi{color:#C3A1E8}
+.bootscr .granted{margin-top:.6em;font-size:clamp(28px,6vw,72px);line-height:1;letter-spacing:.06em;color:#fff;
+  text-shadow:-3px 0 #FF4FD8,3px 0 #5EF2FF;animation:bootFlash .5s steps(2) infinite}
+@keyframes bootFlash{50%{text-shadow:3px 0 #FF4FD8,-3px 0 #5EF2FF;translate:2px 0}}
+.bootscr .skip{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(18px,4vw,48px);color:rgba(228,212,245,.4)}
+.bootscr.out{animation:bootOut .55s steps(6) forwards}
+@keyframes bootOut{
+  0%{clip-path:inset(0);filter:none}
+  30%{clip-path:inset(10% 0 30% 0);translate:-14px 0;filter:hue-rotate(90deg)}
+  55%{clip-path:inset(45% 0 20% 0);translate:18px 0}
+  80%{clip-path:inset(49.5% 0 49.5% 0);translate:0 0;filter:brightness(3)}
+  100%{clip-path:inset(50% 0 50% 0);opacity:0}}
+
+/* page-wide glitch: jitter, colour shift and torn slices for a moment */
+.glitching .intro,.glitching .wrap{animation:pageGlitch .7s steps(1)}
+@keyframes pageGlitch{
+  0%{translate:-8px 0;filter:hue-rotate(80deg) saturate(2)}
+  15%{translate:10px 2px;clip-path:inset(20% 0 35% 0)}
+  30%{translate:-4px -2px;filter:invert(1) hue-rotate(180deg);clip-path:none}
+  45%{translate:6px 0;clip-path:inset(0 0 60% 0)}
+  60%{translate:-10px 1px;filter:hue-rotate(-60deg) contrast(1.6);clip-path:inset(55% 0 0 0)}
+  80%{translate:3px 0;filter:none;clip-path:none}
+  100%{translate:0 0}}
+
+/* the terminal */
+.shell-btn{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:8px;
+  display:grid;place-items:center;padding:0;border:1px solid rgba(195,161,232,.45);background:rgba(3,1,6,.8);color:#C3A1E8;font:500 14px/1 var(--mono);
+  box-shadow:0 0 0 rgba(195,161,232,0);transition:box-shadow .3s,border-color .3s}
+.shell-btn:hover,.shell-btn[aria-expanded="true"]{border-color:#C3A1E8;box-shadow:0 0 18px rgba(195,161,232,.35)}
+.shell-btn span{animation:shellIdle 1.06s steps(1) infinite}
+@keyframes shellIdle{50%{opacity:.4}}
+
+.shell{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 56px);z-index:30;
+  width:min(620px,calc(100vw - 36px));height:min(420px,60vh);display:flex;flex-direction:column;border:1px solid rgba(195,161,232,.4);border-radius:8px;overflow:hidden;
+  background:rgba(3,1,6,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 40px rgba(195,161,232,.12),0 20px 60px rgba(0,0,0,.6);
+  font-family:var(--mono);font-size:13px;line-height:1.55;color:#E4D4F5;transform-origin:0 100%}
+.shell:not([hidden]){animation:shellOpen .28s steps(4)}
+@keyframes shellOpen{from{scale:.6 0;opacity:0}to{scale:1;opacity:1}}
+.shell-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 12px;border-bottom:1px solid rgba(195,161,232,.2);font-size:11px;color:rgba(228,212,245,.55)}
+.shell-x{all:unset;width:22px;height:22px;display:grid;place-items:center;border-radius:4px;font-size:16px;color:rgba(228,212,245,.7)}
+.shell-x:hover{background:rgba(195,161,232,.12);color:#fff}
+.shell-x:focus-visible{outline:1px solid #C3A1E8}
+.shell-out{flex:1;overflow-y:auto;padding:10px 12px 4px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(195,161,232,.3) transparent}
+.shell-out p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.shell-out .in{color:#fff}
+.shell-out .in b{font-weight:400;color:#C3A1E8}
+.shell-out .err{color:#FF6B8B}
+.shell-out .vi{color:#C3A1E8}
+.shell-out .dim{color:rgba(228,212,245,.45)}
+.shell-out a{color:#5EF2FF}
+.shell-in{display:flex;gap:8px;align-items:center;padding:6px 12px 10px}
+.shell-ps{flex:none;color:#C3A1E8}
+.shell-in input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;font:inherit;color:#fff;caret-color:#C3A1E8}
+.shell.shake{animation:shellShake .4s steps(2)}
+@keyframes shellShake{25%{translate:-6px 0}50%{translate:6px 2px}75%{translate:-3px -1px}}
+@media (max-width:600px){.shell{height:min(380px,55svh)}.shell-in input{font-size:16px}}

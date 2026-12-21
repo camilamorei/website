@@ -94,6 +94,7 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 </head>
 <body>
   <script is:inline>if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');</script>
+  {!notFound && <script is:inline>try{if(document.documentElement.classList.contains('js')&&!navigator.webdriver&&!sessionStorage.getItem('booted'))document.documentElement.classList.add('boot')}catch(e){}</script>}
   <slot />
   {!notFound && <script>import '../scripts/main';</script>}
 </body>

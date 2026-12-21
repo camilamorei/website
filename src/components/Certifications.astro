@@ -2,12 +2,14 @@
 import { useTranslations, tx, type Lang } from '../i18n';
 import { certifications } from '../data/certifications';
 import BrandLogo from './BrandLogo.astro';
+import BinaryBg from './deco/BinaryBg.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 <section id="certifications" class="cg">
+  <BinaryBg message="learn it, break it, detect it" />
   <div class="cg-head">
     <p class="pj-eyebrow" set:html={t('certs.eyebrow')} />
     <h2 set:html={t('certs.heading')} />

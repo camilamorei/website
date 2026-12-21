@@ -35,3 +35,12 @@
   .topnav{justify-content:flex-start;padding-left:60px;padding-right:88px}
   .topnav .nav a{padding:8px 9px;font-size:13px}
 }
+
+/* the menu, logo and language switch sit on a visible plum surface so they read over any section */
+.topnav .nav,.brand,.lang{background:rgba(24,14,34,.82);border:1px solid rgba(195,161,232,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media (max-width:760px){
+  .topnav{padding-right:150px}
+  .topnav .nav{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .topnav .nav::-webkit-scrollbar{display:none}
+  .topnav .nav a{flex:none}
+}

@@ -1,15 +1,14 @@
 ---
-import { useTranslations, type Lang } from '../i18n';
-import { technologies } from '../data/profile';
+import { useTranslations, asset, type Lang } from '../i18n';
+import { profile, technologies } from '../data/profile';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 <section id="about" class="narrow ab">
-  <p class="ab-eyebrow" set:html={t('about.eyebrow')} />
-  <h2 class="ab-title">Camila <em>Moreira Maciel</em></h2>
-  <p class="ab-tagline" set:html={t('about.tagline')} />
+  <h2 class="sk-eyebrow ab-head" set:html={t('about.eyebrow')} />
+  <figure class="ab-art"><img src={asset('img/about-laptop.webp')} width="900" height="706" loading="lazy" alt={`Pixel art of ${profile.name} working on a laptop`}></figure>
   <p class="ab-p" set:html={t('about.p1')} />
   <p class="ab-p" set:html={t('about.p2')} />
   <p class="ab-p" set:html={t('about.p3')} />

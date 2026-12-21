@@ -1,9 +1,8 @@
 ---
 import { useTranslations, asset, type Lang } from '../i18n';
 import { profile } from '../data/profile';
-import Wave from './Wave.astro';
 import Icon from './Icon.astro';
-import NightSky from './NightSky.astro';
+import PixelIcon from './deco/PixelIcon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -11,14 +10,22 @@ const t = useTranslations(lang);
 ---
 <section class="intro" id="intro" aria-label={t('a11y.intro')}>
   <div class="intro-pin">
-    <NightSky id="hero" />
-    <Wave edge="bottom" class="hero-wave" />
-    <figure class="hero-photo"><img src={asset('img/avatar.webp')} width="720" height="715" alt={`Pixel art avatar of ${profile.name}`}></figure>
+    <PixelIcon name="skull" x="58%" y="14%" px={6} />
+    <PixelIcon name="spark" x="49%" y="22%" px={4} tone="white" delay={-2} />
+    <PixelIcon name="spark" x="78%" y="10%" px={3} delay={-5} />
+    <PixelIcon name="bug" x="91%" y="24%" px={4} tone="white" delay={-4} />
+    <PixelIcon name="lock" x="86%" y="72%" px={5} delay={-3} />
+    <PixelIcon name="key" x="62%" y="82%" px={4} tone="dim" delay={-1} />
+    <PixelIcon name="term" x="44%" y="86%" px={4} delay={-6} />
+    <PixelIcon name="shield" x="5%" y="84%" px={4} tone="dim" delay={-2} />
+    <figure class="hero-photo">
+      <img src={asset('img/avatar.webp')} width="1000" height="1000" alt={`Pixel art avatar of ${profile.name}`}>
+    </figure>
     <div class="intro-title" id="intro-title">
-      <p class="hello"><span class="prompt" aria-hidden="true"><span class="caret">&gt;</span> whoami<span class="cursor"></span></span><span class="sr-only" set:html={t('hero.hello')} /></p>
-      <h1>{profile.name}</h1>
+      <p class="hello"><span class="prompt" aria-hidden="true"><span class="caret">&gt;</span> <span class="cmd">whoami</span><span class="cursor"></span></span><span class="sr-only" set:html={t('hero.hello')} /></p>
+      <h1 data-glitch={profile.name}>{profile.name}</h1>
       <p class="sub" set:html={t('hero.sub')} />
-      <div class="cta"><a class="btn solid" href="#projects" set:html={t('hero.getStarted')} /><a class="btn" href="#about" set:html={t('hero.learnMore')} /><span class="hero-soc"><a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a><a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a></span></div>
+      <div class="cta"><a class="btn solid" href="#projects"><span set:html={t('hero.getStarted')} /><i aria-hidden="true">↗</i></a><a class="btn" href="#about"><span set:html={t('hero.learnMore')} /><i aria-hidden="true">↗</i></a><span class="hero-soc"><a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a><a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a></span></div>
     </div>
   </div>
 </section>

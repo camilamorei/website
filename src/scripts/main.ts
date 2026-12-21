@@ -9,3 +9,7 @@ import './trail';
 import './to-top';
 import './sky';
 import './projects-slider';
+import './boot'; // the boot screen; cyber waits for it before the hero intro
+import './cyber';
+import './terminal';
+import './motion';

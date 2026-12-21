@@ -1,0 +1,69 @@
+/* Cyber layer: scanlines, glitching name, decode-in text and target brackets
+   on cards. Motion only under `js` (or is killed by reduced motion). */
+
+/* CRT scanlines over the hero */
+.intro-pin::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+
+/* typed prompt, decoded name and subtitle: hidden until cyber.ts takes over, shown anyway after 2.5s */
+.js .hello .cmd:not(.cy-on),.js .intro-title h1:not(.cy-on),.js .intro-title .sub:not(.cy-on){opacity:0;animation:cyShow 0s 2.5s forwards}
+@keyframes cyShow{to{opacity:1}}
+
+/* the name glitches for a split second every few seconds: two tinted copies slice sideways */
+.intro-title h1{position:relative}
+.intro-title h1::before,.intro-title h1::after{content:attr(data-glitch);position:absolute;inset:0;pointer-events:none;opacity:0}
+.intro-title h1::before{color:#FF4FD8;animation:cyGlitchA 7s 4s steps(1) infinite}
+.intro-title h1::after{color:#5EF2FF;animation:cyGlitchB 7s 4s steps(1) infinite}
+@keyframes cyGlitchA{
+  0%,93%,100%{opacity:0;translate:0 0;clip-path:inset(0)}
+  94%{opacity:.8;translate:-4px 0;clip-path:inset(12% 0 62% 0)}
+  95.5%{opacity:.8;translate:3px 0;clip-path:inset(58% 0 18% 0)}
+  97%{opacity:.7;translate:-2px 0;clip-path:inset(34% 0 44% 0)}}
+@keyframes cyGlitchB{
+  0%,93%,100%{opacity:0;translate:0 0;clip-path:inset(0)}
+  94%{opacity:.7;translate:4px 0;clip-path:inset(66% 0 8% 0)}
+  95.5%{opacity:.7;translate:-3px 0;clip-path:inset(20% 0 60% 0)}
+  97%{opacity:.6;translate:2px 0;clip-path:inset(72% 0 4% 0)}}
+
+/* the avatar hovers a few pixels, in whole steps so the pixel art stays crisp */
+.js .hero-photo img{animation:cyFloat 6s steps(6) infinite alternate}
+@keyframes cyFloat{from{translate:0 0}to{translate:0 -10px}}
+
+/* decode-in text (cyber.ts): unresolved letters keep their width but show a random glyph */
+.dc:not(.ok){position:relative;color:transparent}
+.dc:not(.ok)::after{content:attr(data-g);position:absolute;left:0;top:0;color:#C3A1E8;font-family:var(--mono);font-style:normal;font-weight:400}
+
+/* buttons: a light sweep on hover and a soft glow on the solid one */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;translate:-110% 0;
+  background:linear-gradient(100deg,transparent 30%,rgba(195,161,232,.35) 50%,transparent 70%)}
+.btn:hover::after{translate:110% 0;transition:translate .6s cubic-bezier(.4,0,.2,1)}
+.btn.solid{transition:background .3s,color .3s,border-color .3s,box-shadow .3s}
+.btn.solid:hover{box-shadow:0 0 22px rgba(195,161,232,.35)}
+
+/* cards: target brackets lock on when hovered */
+.skill,.cg-card{position:relative;overflow:hidden}
+.skill::before,.cg-card::before,.pcard::before,.pj-feature::before{content:"";position:absolute;inset:8px;z-index:4;pointer-events:none;--c:#C3A1E8;--l:14px;
+  background:
+    linear-gradient(var(--c),var(--c)) top left/var(--l) 2px,linear-gradient(var(--c),var(--c)) top left/2px var(--l),
+    linear-gradient(var(--c),var(--c)) top right/var(--l) 2px,linear-gradient(var(--c),var(--c)) top right/2px var(--l),
+    linear-gradient(var(--c),var(--c)) bottom left/var(--l) 2px,linear-gradient(var(--c),var(--c)) bottom left/2px var(--l),
+    linear-gradient(var(--c),var(--c)) bottom right/var(--l) 2px,linear-gradient(var(--c),var(--c)) bottom right/2px var(--l);
+  background-repeat:no-repeat;opacity:0;scale:1.06;transition:opacity .25s,scale .35s cubic-bezier(.2,.7,.2,1)}
+.pj-feature{position:relative}
+.skill:hover::before,.cg-card:hover::before,.pcard:hover::before,.pj-feature:hover::before{opacity:1;scale:1}
+
+/* icon tiles jitter and glow when their card is hovered */
+.skill-ico{transition:box-shadow .3s,border-color .3s}
+.skill:hover .skill-ico{border-color:rgba(195,161,232,.5);box-shadow:0 0 18px rgba(195,161,232,.25)}
+.skill:hover .skill-ico svg,.contact-card:hover .skill-ico svg{animation:cyJitter .45s steps(1)}
+@keyframes cyJitter{0%{translate:-2px 0}25%{translate:2px -1px}50%{translate:-1px 1px}75%{translate:1px 0}100%{translate:0 0}}
+
+/* eyebrows read as code comments, with a blinking block at the end */
+.sk-eyebrow::after,.pj-eyebrow::after{animation:cyBlink 1.06s steps(1) infinite}
+@keyframes cyBlink{50%{opacity:.15}}
+
+/* the footer status dot pulses like a live indicator */
+.gf-status::before{box-shadow:0 0 0 0 rgba(195,161,232,.6);animation:cyPing 2.4s ease-out infinite}
+@keyframes cyPing{0%{box-shadow:0 0 0 0 rgba(195,161,232,.6)}70%,100%{box-shadow:0 0 0 8px rgba(195,161,232,0)}}
+

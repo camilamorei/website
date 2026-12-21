@@ -1,0 +1,11 @@
+---
+// One floating pixel-art icon. Position, pixel size, colour and float delay come in as CSS
+// custom properties so the markup passes the no-inline-style validation.
+import { pixelIcon, type PixelIconName } from './pixel-icons';
+
+interface Props { name: PixelIconName; x: string; y: string; px?: number; tone?: 'lilac' | 'white' | 'dim'; delay?: number }
+const { name, x, y, px = 4, tone = 'lilac', delay = 0 } = Astro.props;
+const icon = pixelIcon(name);
+---
+<span class:list={['deco', 'pix', tone]} aria-hidden="true"
+  style={`--x:${x};--y:${y};--w:${icon.w * px}px;--h:${icon.h * px}px;--fd:${delay}s`} set:html={icon.svg} />

@@ -1,0 +1,14 @@
+---
+// A small floating terminal window with a few lines of security tooling, decorative only.
+// The lines appear one by one once the card is revealed (see mono.css).
+type Line = string | [text: string, tone: 'cm' | 'kw' | 'ok' | 'hl'];
+interface Props { title: string; lines: Line[]; x?: string; y?: string; tilt?: number }
+const { title, lines, x = '0px', y = '0px', tilt = -3 } = Astro.props;
+---
+<div class="deco code-card" aria-hidden="true" data-reveal style={`--x:${x};--y:${y};--tilt:${tilt}deg`}>
+  <div class="cc-bar"><i></i><i></i><i></i><span>{title}</span></div>
+  <pre>{lines.map((l, i) => {
+    const [text, tone] = typeof l === 'string' ? [l, ''] : l;
+    return <span class:list={['ln', tone]} style={`--i:${i}`}>{text}{'\n'}</span>;
+  })}</pre>
+</div>
