@@ -12,7 +12,11 @@
 .intro-title{position:absolute;z-index:1;left:clamp(16px,8vw,140px);top:50%;transform:translateY(-50%);width:fit-content;text-align:left;
   max-width:calc(100vw - 2 * clamp(16px,7vw,130px) - min(34vw, calc(70vh * .927), 540px) - 56px)}
 .intro-title h1{margin:0;color:#fff;font-family:"Redaction",Georgia,serif;font-weight:400;letter-spacing:-.02em;font-size:clamp(44px,5.4vw,96px);line-height:1;white-space:normal;text-wrap:balance}
-.intro-title .hello{margin:0 0 clamp(4px,.6vw,10px);font-size:clamp(16px,1.5vw,22px);line-height:1.5;letter-spacing:.14em;color:var(--muted)}
+/* a shell prompt with a blinking cursor; the translated greeting is there for screen readers */
+.intro-title .hello{margin:0 0 clamp(4px,.6vw,10px);font-family:var(--mono);font-size:clamp(16px,1.5vw,22px);line-height:1.5;letter-spacing:.02em;color:var(--muted)}
+.hello .caret{color:#C3A1E8}
+.hello .cursor{display:inline-block;width:.6em;height:.14em;margin-left:.08em;vertical-align:-.08em;background:#C3A1E8;animation:heroBlink 1.06s steps(1) infinite}
+@keyframes heroBlink{50%{opacity:0}}
 .intro-title .sub{margin:clamp(14px,1.6vw,24px) 0 0;font-size:clamp(15px,1.3vw,19px);letter-spacing:.2em;text-transform:uppercase;color:#C3A1E8}
 
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,2.6vw,36px)}
