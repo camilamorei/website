@@ -57,7 +57,7 @@ CI (`.github/workflows/site.yml`) runs check → build → validate → test →
 - `not-found.css` is imported only by the 404 page.
 
 **Generated images.** `public/og*.png` and the bitmap icons are committed outputs, not hand-made:
-- `scripts/og/render.mjs` fills `scripts/og/card.html` with each language's `hero.hello` and `hero.sub`. Re-run `npm run og` after changing those strings, the card or the avatar.
+- `scripts/og/render.mjs` fills `scripts/og/card.html` with each language's `hero.sub` and the night sky from `src/components/night-sky.ts`. Re-run `npm run og` after changing that string, the card, the sky or the avatar.
 - The render scripts fail on purpose if web fonts or the avatar don't load.
 
 ## Verifying visual changes
