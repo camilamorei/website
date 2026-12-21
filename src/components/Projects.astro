@@ -2,6 +2,7 @@
 import { useTranslations, type Lang } from '../i18n';
 import { projects } from '../data/projects';
 import Wave from './Wave.astro';
+import NightSky from './NightSky.astro';
 import FeaturedProject from './FeaturedProject.astro';
 import ProjectCard from './ProjectCard.astro';
 
@@ -10,6 +11,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 <section id="projects" class="pj">
+  <NightSky scene="stars" id="projects" />
   <Wave edge="top" />
   <Wave edge="bottom" />
   <div class="pj-head">

@@ -7,4 +7,5 @@ import './demos';
 import './reveal';
 import './trail';
 import './to-top';
+import './sky';
 import './projects-slider';

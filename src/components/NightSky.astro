@@ -1,0 +1,9 @@
+---
+// Pixel-art night sky behind the hero (and, as a starfield only, behind the darker bands).
+// The drawing lives in night-sky.ts, which the link-preview renderer shares.
+import { skyMarkup, type SkyScene } from './night-sky';
+
+interface Props { scene?: SkyScene; id: string }
+const { scene = 'hero', id } = Astro.props;
+---
+<div class:list={['sky', `sky--${scene}`]} aria-hidden="true" data-sky set:html={skyMarkup(scene, id)} />

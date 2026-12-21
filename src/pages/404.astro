@@ -4,11 +4,13 @@ import '../styles/not-found.css';
 import Base from '../layouts/Base.astro';
 import EyeLogo from '../components/EyeLogo.astro';
 import Wave from '../components/Wave.astro';
+import NightSky from '../components/NightSky.astro';
 import { langPath } from '../i18n';
 ---
 <Base lang="en" notFound>
   <a class="brand" href={langPath('en')} aria-label="Home"><EyeLogo ticks /></a>
   <main class="nf">
+    <NightSky id="nf" />
     <div class="nf-body">
       <p class="nf-code">404</p>
       <h1>This page doesn't exist</h1>

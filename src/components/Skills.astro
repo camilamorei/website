@@ -3,12 +3,14 @@ import { useTranslations, tx, type Lang } from '../i18n';
 import { skills } from '../data/skills';
 import Wave from './Wave.astro';
 import Icon from './Icon.astro';
+import NightSky from './NightSky.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 <section id="skills" class="skills band band-b">
+  <NightSky scene="stars" id="skills" />
   <Wave edge="top" />
   <Wave edge="bottom" />
   <div class="skills-head">

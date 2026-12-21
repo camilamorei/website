@@ -1,9 +1,9 @@
 /* 404 page: one screen in the hero's colours, message in the three languages. */
 .nf{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:96px max(24px,env(safe-area-inset-left,0px)) 120px;
-  background:radial-gradient(70% 60% at 85% 20%,rgba(102,103,171,.16),transparent 70%),linear-gradient(180deg,#000 0%,#0B0611 35%,#1E0F2A 72%,#3A1C4A 100%)}
+  background:radial-gradient(90% 38% at 50% 100%,rgba(123,51,126,.22),transparent 75%),linear-gradient(180deg,#020104 0%,#05030A 40%,#0C0714 75%,#160C20 100%)}
 .nf-body{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;gap:14px}
 .nf-code{margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.24em;color:#C3A1E8}
 .nf h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .nf-tr{margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.65)}
 .nf .cta{justify-content:center;margin-top:22px}
-.nf .hero-wave{left:0;width:100%}
+.nf .hero-wave{left:0;width:100%;z-index:2}

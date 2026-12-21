@@ -3,6 +3,7 @@ import { useTranslations, asset, type Lang } from '../i18n';
 import { profile } from '../data/profile';
 import Wave from './Wave.astro';
 import Icon from './Icon.astro';
+import NightSky from './NightSky.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,6 +11,7 @@ const t = useTranslations(lang);
 ---
 <section class="intro" id="intro" aria-label={t('a11y.intro')}>
   <div class="intro-pin">
+    <NightSky id="hero" />
     <Wave edge="bottom" class="hero-wave" />
     <figure class="hero-photo"><img src={asset('img/avatar.webp')} width="720" height="715" alt={`Pixel art avatar of ${profile.name}`}></figure>
     <div class="intro-title" id="intro-title">
