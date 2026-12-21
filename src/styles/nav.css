@@ -22,7 +22,7 @@
 .topnav .nav a.on{color:#fff}
 .topnav .nav a.on::before{transform:scaleX(1)}
 
-.lang{all:unset;cursor:pointer;position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));
+.lang{all:unset;position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-family:var(--body);font-size:14px;font-weight:500;color:rgba(255,255,255,.45);
   background:color-mix(in srgb,#000 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-top:6px}
 .lang i{font-style:normal;opacity:.5}
