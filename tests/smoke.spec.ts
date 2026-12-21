@@ -51,7 +51,9 @@ test.describe('language switch', () => {
   test('opens the picked language and keeps the reading position', async ({ page }) => {
     await page.goto('./');
     await page.evaluate(() => scrollTo(0, 2500));
-    await page.locator('#lang [data-l="pt"]').click();
+    // the switch sits at the top of the page and scrolls away, so click it in place (as the
+    // terminal's `lang` command does) instead of letting Playwright scroll up to it
+    await page.locator('#lang [data-l="pt"]').dispatchEvent('click');
     await expect(page).toHaveURL(/\/pt\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(2400);

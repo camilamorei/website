@@ -1,11 +1,10 @@
 /* Proposal theme: the layout ideas from the references (left-aligned headings with a pill tag,
-   dotted rules between sections, square buttons with ↗, flat black page) in the site's own
+   a short glowing line between sections, square buttons with ↗, flat black page) in the site's own
    serif and plum/lilac palette. Imported last. */
 :root{
   --dim:#9A93A3;
   --plum-edge:rgba(195,161,232,.14);
   --card:linear-gradient(180deg,#150F1B,#0A080D);
-  --dots:2px dotted rgba(195,161,232,.24);
   --link:#C3A1E8;
 }
 body{background:#000}
@@ -20,9 +19,13 @@ body{background:#000}
 .ab .ab-head{display:block;margin:0 0 28px;padding:0;border:0;border-radius:0;background:none;font-family:var(--display);font-weight:400;
   font-size:clamp(30px,3.4vw,44px);letter-spacing:-.01em;text-transform:none;line-height:1.05;color:#fff}
 .ab .ab-head::before,.ab .ab-head::after{display:none}
+/* the contact heading is as large as "About me", not the full section size: its cards are small */
+#contact .skills-head h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.01em}
 
-/* ---------- sections: dotted lilac rule on top, no tinted bands, waves or starfields ---------- */
-.wrap > section,.wrap > section.band,#projects.pj{padding-top:clamp(56px,7vw,96px);padding-bottom:0;border-top:var(--dots)}
+/* ---------- sections: no full-width rules, tinted bands, waves or starfields; from the second section on,
+   a short lilac line glows at the top centre to mark the break ---------- */
+.wrap > section,.wrap > section.band,#projects.pj{padding-top:clamp(56px,7vw,96px);padding-bottom:0}
+.wrap > section:not(:first-child){background-image:linear-gradient(90deg,transparent,rgba(195,161,232,.55),transparent);background-repeat:no-repeat;background-position:50% 0;background-size:min(220px,40%) 1px}
 .band::before,#projects.pj::before,.pj-wave,.sky--stars,.garden{display:none}
 .wrap > section,#about.narrow,.cg,.pj{max-width:none;justify-self:stretch}
 .wrap{padding-top:clamp(16px,3vw,32px)}
@@ -46,7 +49,7 @@ body{background:#000}
 /* ---------- about: text on the left, the laptop art on the right ---------- */
 .ab{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);column-gap:clamp(32px,5vw,72px)}
 .ab > *{grid-column:1}
-.ab > .ab-cols{grid-column:1 / -1;max-width:none;border-top:var(--dots)}
+.ab > .ab-cols{grid-column:1 / -1;max-width:none;border-top:0}
 .ab-art{grid-column:2;grid-row:1 / 5;align-self:center;margin:0;position:relative;isolation:isolate}
 .ab-art::before{content:"";position:absolute;inset:12%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(123,51,126,.4),transparent);filter:blur(30px)}
 .ab-art img{display:block;width:100%;height:auto;
@@ -56,9 +59,9 @@ body{background:#000}
   .ab-art{grid-column:1;grid-row:auto;max-width:460px;justify-self:center;margin-bottom:24px}
 }
 
-/* ---------- chrome: plum glass nav, footer on a dotted rule ---------- */
+/* ---------- chrome: plum glass nav and footer ---------- */
 .topnav .nav,.brand,.lang{background:rgba(20,12,28,.85);border-color:rgba(195,161,232,.22)}
-.gf{border-top:var(--dots);margin-top:clamp(56px,7vw,96px)}
+.gf{margin-top:clamp(56px,7vw,96px)}
 .gf-body{background:none}
 
 /* ---------- decorations: floating pixel icons and little code windows (desktop only) ---------- */
@@ -89,8 +92,7 @@ body{background:#000}
 @keyframes lnIn{to{opacity:1}}
 @media (max-width:900px){.deco{display:none}}
 
-/* binary drifting behind a few sections, full-bleed and fading out at every edge */
-.deco-bin{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-2;overflow:hidden;pointer-events:none;
-  -webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 85%);mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 85%)}
-.deco-bin pre{margin:0;font:12px/1.9 var(--mono);letter-spacing:.06em;color:rgba(195,161,232,.11);white-space:pre;animation:binDrift 90s linear infinite}
-@keyframes binDrift{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+
+/* Russian: Cyrillic italics redraw letters (и looks like u, т like m), which reads as a typo to
+   most visitors, so the lilac accent word stays upright there */
+:lang(ru) h2 em{font-style:normal}

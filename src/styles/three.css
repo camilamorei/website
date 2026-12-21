@@ -1,0 +1,17 @@
+/* 3D layer (three-fx.ts, tilt.ts). Everything here applies only once the scripts have run. */
+
+/* page background: fixed WebGL starfield behind all content */
+.fx-bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none}
+.fx-3d .intro-pin{background:transparent}
+
+/* logo: the 3D eyeball replaces the flat eye */
+.brand.is-3d .eye{display:none}
+.fx-eye{width:34px;height:34px;display:block;pointer-events:none;border-radius:50%}
+
+/* cards: tilt toward the cursor with a glare */
+.tilt{position:relative;transform-style:preserve-3d}
+.tilt.tilting,.tilt.tilting:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);
+  transition:transform .12s linear,border-color .3s,box-shadow .4s;box-shadow:0 24px 50px -20px rgba(123,51,126,.55)}
+.tilt-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(195,161,232,.22),transparent 55%);mix-blend-mode:screen}
+.tilt.tilting .tilt-glare{opacity:1}

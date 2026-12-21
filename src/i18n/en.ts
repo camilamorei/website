@@ -42,6 +42,8 @@ export default {
   'footer.tag': 'I break things in my own lab and write the detections that catch them.',
   'footer.status': 'Always up for a good lab',
   'footer.small': "CTFs, labs and security projects. Let's talk.",
+  'footer.cta': 'Get in touch',
+  'footer.github': 'See my GitHub',
   'footer.sayHi': 'Say hi',
   'footer.copy': '© 2026 Camila Moreira Maciel · built from scratch in Brazil',
 

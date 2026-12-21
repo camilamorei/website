@@ -2,14 +2,12 @@
 import { useTranslations, type Lang } from '../i18n';
 import { profile } from '../data/profile';
 import Icon from './Icon.astro';
-import BinaryBg from './deco/BinaryBg.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 <section id="contact" class="contact">
-  <BinaryBg message="let's talk" />
   <div class="skills-head">
     <h2 set:html={t('contact.heading')} />
     <p set:html={t('contact.intro')} />

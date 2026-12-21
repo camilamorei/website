@@ -1,7 +1,7 @@
-/* Fixed chrome: eye logo (top left), section menu (top center), language switch (top right). */
+/* Top chrome (scrolls away with the page): eye logo (top left), section menu (top center), language switch (top right). */
 .eye{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .eye .pupil{fill:currentColor;stroke:none}
-.brand{position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));margin-top:6px;
+.brand{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));margin-top:6px;
   display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:#fff;
   background:color-mix(in srgb,#000 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .brand .eye{width:28px;height:28px}
@@ -9,7 +9,7 @@
 .brand:hover .pupil{transform:scale(1.35)}
 .brand:focus-visible{outline:1px solid #fff;outline-offset:2px}
 
-.topnav{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
+.topnav{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
 .topnav .nav{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;padding:6px;border-radius:999px;
   background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.6)}
@@ -22,7 +22,7 @@
 .topnav .nav a.on{color:#fff}
 .topnav .nav a.on::before{transform:scaleX(1)}
 
-.lang{all:unset;position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));
+.lang{all:unset;position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-family:var(--body);font-size:14px;font-weight:500;color:rgba(255,255,255,.45);
   background:color-mix(in srgb,#000 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-top:6px}
 .lang i{font-style:normal;opacity:.5}

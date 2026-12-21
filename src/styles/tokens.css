@@ -10,7 +10,7 @@
   --accent:#FFFFFF;
   --link:#C3A1E8;
   --sunken:#000000;
-  --display:"Redaction",Georgia,serif;
+  --display:"Redaction","Source Serif 4",Georgia,serif; /* Redaction has no Cyrillic: the Russian page loads Source Serif 4 for it */
   --body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:dark;
