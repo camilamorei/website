@@ -1,9 +1,12 @@
-// Back-to-top button: shows once the hero is scrolled past.
+// Back-to-top button: shows once the hero is scrolled past. The same moment sets `past-hero` on
+// <html>, which phones use to hold back the floating >_ button until the hero buttons are gone.
 const btn = document.getElementById('toTop');
-if (btn) {
-  const update = () => btn.classList.toggle('show', scrollY > innerHeight * 0.9);
-  addEventListener('scroll', update, { passive: true });
-  update();
-}
+const update = () => {
+  const past = scrollY > innerHeight * 0.9;
+  btn?.classList.toggle('show', past);
+  document.documentElement.classList.toggle('past-hero', past);
+};
+addEventListener('scroll', update, { passive: true });
+update();
 
 export {};
