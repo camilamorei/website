@@ -1,9 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const PAGES = [
-  { path: './', lang: 'en', ogImage: /\/og\.png$/, heading: 'What I practice', description: /^Camila Moreira Maciel, offensive security/, locale: 'en_US', toTop: 'Back to top', dot: 'Go to 1' },
-  { path: 'pt/', lang: 'pt-BR', ogImage: /\/og-pt\.png$/, heading: 'O que eu pratico', description: /^Camila Moreira Maciel, segurança ofensiva/, locale: 'pt_BR', toTop: 'Voltar ao topo', dot: 'Ir para 1' },
-  { path: 'ru/', lang: 'ru', ogImage: /\/og-ru\.png$/, heading: 'Что я практикую', description: /^Camila Moreira Maciel: наступательная безопасность/, locale: 'ru_RU', toTop: 'Наверх', dot: 'Перейти к 1' },
+  { path: './', lang: 'en', title: 'Camila Moreira Maciel · Offensive Security & Purple Team', ogImage: /\/og\.png$/, heading: 'What I practice', description: /^Camila Moreira Maciel, offensive security/, locale: 'en_US', toTop: 'Back to top', dot: 'Go to 1' },
+  { path: 'pt/', lang: 'pt-BR', title: 'Camila Moreira Maciel · Segurança Ofensiva e Purple Team', ogImage: /\/og-pt\.png$/, heading: 'O que eu pratico', description: /^Camila Moreira Maciel, segurança ofensiva/, locale: 'pt_BR', toTop: 'Voltar ao topo', dot: 'Ir para 1' },
+  { path: 'ru/', lang: 'ru', title: 'Camila Moreira Maciel · Наступательная безопасность и Purple Team', ogImage: /\/og-ru\.png$/, heading: 'Что я практикую', description: /^Camila Moreira Maciel: наступательная безопасность/, locale: 'ru_RU', toTop: 'Наверх', dot: 'Перейти к 1' },
 ];
 
 /** Fails the test on any console error or uncaught exception. */
@@ -20,6 +20,13 @@ for (const p of PAGES) {
     await page.goto(p.path);
     await expect(page.locator('html')).toHaveAttribute('lang', p.lang);
     await expect(page.locator('h1')).toHaveText('Camila Moreira Maciel');
+    await expect(page).toHaveTitle(p.title);
+    // canonical: this page's own address, the same one link previews use
+    const canonical = await page.locator('link[rel=canonical]').getAttribute('href');
+    expect(new URL(canonical!).pathname).toBe(new URL(page.url()).pathname);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical!);
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(ld['@graph'].find((n: { '@type': string }) => n['@type'] === 'Person').name).toBe('Camila Moreira Maciel');
     await expect(page.locator('#skills h2')).toHaveText(p.heading);
     await expect(page.locator(`link[rel=alternate][hreflang="${p.lang}"]`)).toHaveCount(1);
     // search snippet, link-preview locale and screen-reader labels are in the page's language
@@ -131,5 +138,47 @@ test.describe('motion', () => {
     await page.locator('.pcard[data-demo="term"]').hover();
     await expect(term).not.toContainText('root', { timeout: 2000 });
     await expect(term).toContainText('root', { timeout: 10000 });
+  });
+});
+
+test.describe('search engines and browsers', () => {
+  test('robots.txt allows crawling and points to the sitemap', async ({ request }) => {
+    const res = await request.get('robots.txt');
+    expect(res.status()).toBe(200);
+    const body = await res.text();
+    expect(body).toContain('User-agent: *');
+    expect(body).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap\.xml$/m);
+  });
+
+  test('sitemap lists the three language pages, each with its translations', async ({ request }) => {
+    const res = await request.get('sitemap.xml');
+    expect(res.status()).toBe(200);
+    const xml = await res.text();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+    expect(locs.map(p => p.replace(/^.*?\/(pt\/|ru\/)?$/, '$1'))).toEqual(['', 'pt/', 'ru/']);
+    expect(xml.match(/hreflang="/g)).toHaveLength(3 * 4); // en, pt-BR, ru and x-default per page
+  });
+
+  test('icons are served', async ({ request }) => {
+    for (const [file, type] of [['favicon.svg', 'image/svg+xml'], ['favicon.ico', 'image/'], ['apple-touch-icon.png', 'image/png']]) {
+      const res = await request.get(file);
+      expect(res.status(), file).toBe(200);
+      expect(res.headers()['content-type'], file).toContain(type);
+    }
+  });
+
+  test('a missing page gets the 404 page, which is not indexed', async ({ page }) => {
+    // Chrome logs the page's own 404 as a console error, so check failed requests instead.
+    const failed: string[] = [];
+    page.on('pageerror', e => failed.push(e.message));
+    page.on('response', r => { if (r.status() >= 400 && !r.url().includes('no-such-page')) failed.push(`${r.status()} ${r.url()}`); });
+    const res = await page.goto('no-such-page/');
+    expect(res!.status()).toBe(404);
+    await expect(page.locator('h1')).toHaveText("This page doesn't exist");
+    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('link[rel=canonical]')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Voltar ao início' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    expect(failed).toEqual([]);
   });
 });

@@ -23,12 +23,13 @@ npm run dev           # http://localhost:4321
 | `npm test`         | Playwright smoke tests against the built site (run `build` first)    |
 | `npm run links`    | Checks every link in the built site (run `build` first)              |
 | `npm run og`       | Re-renders the link-preview images (`public/og*.png`), one per language |
+| `npm run icons`    | Re-renders `apple-touch-icon.png` and `favicon.ico` from `favicon.svg` |
 
 The first `npm test` needs a browser: `npx playwright install chromium`.
 
 ### Base path
 
-The site builds for the domain root by default. To build it for a sub-path, such as the GitHub Pages project URL,
+The site builds for https://camilasec.dev by default. To build it for a sub-path, such as the GitHub Pages project URL,
 set `SITE` and `BASE_PATH`, and use the same `BASE_PATH` for the tests and link check:
 
 ```sh
@@ -41,7 +42,8 @@ CI takes both values from the repository's Pages settings, so adding a custom do
 ## Where things live
 
 ```
-src/pages/            one page per language; each renders <Home lang=…/>
+src/pages/            one page per language (each renders <Home lang=…/>), the 404 page,
+                      and robots.txt / sitemap.xml, generated from the language list
 src/components/       page sections (Hero, About, Skills, Certifications, Projects, Contact, Footer…)
 src/components/demos/ the animated project thumbnails
 src/data/             content: profile links, skills, certifications, projects, TryHackMe rooms
@@ -54,6 +56,7 @@ tests/                Playwright smoke tests
 
 ### Editing text
 
+- **Page title and search description**: `meta.*` keys in the same files.
 - **Section text** (headings, intros, buttons): add or change the key in `src/i18n/en.ts`, then in `pt.ts` and `ru.ts`.
   `npm run check` fails if a language is missing a key or has one that English doesn't.
 - **Projects, certifications, skills**: edit `src/data/`. A text field is either a plain string (the same in every

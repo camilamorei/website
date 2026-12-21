@@ -45,6 +45,7 @@ export default {
   'footer.sayHi': 'Diga oi',
   'footer.copy': '© 2026 Camila Moreira Maciel · feito do zero no Brasil',
 
+  'meta.title': 'Camila Moreira Maciel · Segurança Ofensiva e Purple Team',
   'meta.description': 'Camila Moreira Maciel, segurança ofensiva e purple team. Labs, detecções e write-ups.',
   'meta.ogDescription': 'Portfólio de segurança ofensiva e purple team.',
   'meta.ogImageAlt': 'Camila Moreira Maciel, segurança ofensiva e purple team, ao lado do seu avatar em pixel art',

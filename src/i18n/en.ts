@@ -46,7 +46,8 @@ export default {
   'footer.sayHi': 'Say hi',
   'footer.copy': '© 2026 Camila Moreira Maciel · built from scratch in Brazil',
 
-  // Not visible: search results and link previews
+  // Browser tab, search results and link previews
+  'meta.title': 'Camila Moreira Maciel · Offensive Security & Purple Team',
   'meta.description': 'Camila Moreira Maciel, offensive security and purple team. Labs, detections and write-ups.',
   'meta.ogDescription': 'Offensive security and purple team portfolio.',
   'meta.ogImageAlt': 'Camila Moreira Maciel, offensive security and purple team, next to her pixel-art avatar',

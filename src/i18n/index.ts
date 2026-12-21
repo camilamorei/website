@@ -38,6 +38,12 @@ export function langPath(lang: Lang): string {
   return lang === 'en' ? BASE : `${BASE}${lang}/`;
 }
 
+/** Absolute URL of a site path (from langPath or asset), using the configured site. */
+export function absolute(path: string, site: URL | undefined): string {
+  if (!site) throw new Error('`site` is not set in astro.config.mjs');
+  return new URL(path, site).href;
+}
+
 /** URL of a file in public/. */
 export function asset(path: string): string {
   return BASE + path.replace(/^\//, '');

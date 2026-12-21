@@ -1,0 +1,25 @@
+---
+// Served by GitHub Pages for any address that doesn't exist, in every language.
+import '../styles/not-found.css';
+import Base from '../layouts/Base.astro';
+import EyeLogo from '../components/EyeLogo.astro';
+import Wave from '../components/Wave.astro';
+import { langPath } from '../i18n';
+---
+<Base lang="en" notFound>
+  <a class="brand" href={langPath('en')} aria-label="Home"><EyeLogo ticks /></a>
+  <main class="nf">
+    <div class="nf-body">
+      <p class="nf-code">404</p>
+      <h1>This page doesn't exist</h1>
+      <p class="nf-tr" lang="pt-BR">Esta página não existe.</p>
+      <p class="nf-tr" lang="ru">Такой страницы нет.</p>
+      <div class="cta">
+        <a class="btn solid" href={langPath('en')}>Back to home</a>
+        <a class="btn" href={langPath('pt')} lang="pt-BR">Voltar ao início</a>
+        <a class="btn" href={langPath('ru')} lang="ru">На главную</a>
+      </div>
+    </div>
+    <Wave edge="bottom" class="hero-wave" />
+  </main>
+</Base>

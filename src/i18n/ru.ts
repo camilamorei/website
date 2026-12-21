@@ -45,6 +45,7 @@ export default {
   'footer.sayHi': 'Скажите привет',
   'footer.copy': '© 2026 Camila Moreira Maciel · сделано с нуля в Бразилии',
 
+  'meta.title': 'Camila Moreira Maciel · Наступательная безопасность и Purple Team',
   'meta.description': 'Camila Moreira Maciel: наступательная безопасность и purple team. Лаборатории, правила обнаружения и write-ups.',
   'meta.ogDescription': 'Портфолио по наступательной безопасности и purple team.',
   'meta.ogImageAlt': 'Camila Moreira Maciel, наступательная безопасность и purple team, рядом с её пиксельным аватаром',
